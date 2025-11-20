@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bokor&family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS toevoegen als CDN: https://tailwindcss.com/docs/installation -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/latest/TweenMax.min.js"></script>
+    <script type="text/javascript" src="js/jquery.superscrollorama.js"></script>
+    <script type="text/javascript" src="js/indexscroll.js"></script>
+
+    <script>
+      // Stel de datum in van waar we willen beginnen tellen.
+      var birth = new Date(2020, 8, 2, 8, 30, 0, 0); // Maand is 0-based, dus 8 = september
+      var audio = new Audio();
+      var video = null;
+      var currentAudio = "none";
+
+      function countSecondsSinceBirth() {
+        var now = new Date();
+        var diff = Math.ceil((now - birth) / 1000);
+        $('#secondsSinceBirth').text(diff);
+        setTimeout(countSecondsSinceBirth, 1000);
+      }
+
+
+      $(document).ready(function () {
+        // Seconden aftellen, elke seconde updaten
+        countSecondsSinceBirth();
+
+        video = document.getElementById("danceVideo");
+        $(window).scroll(function () {
+          if ($(window).scrollTop() > $("#zone7").position().top - $(window).height() / 2) {
+            if (currentAudio != "zone7") {
+              currentAudio = "zone7";
+              audio.pause();
+              if (video != null)
+                video.play();
+            }
+          } else if ($(window).scrollTop() > $("#zone5").position().top - $(window).height() / 2) {
+            audio.pause();
+            video.pause();
+
+          } else if ($(window).scrollTop() > $("#zone4").position().top - $(window).height() / 2) {
+            if (currentAudio != "zone4") {
+              // aanvullen
+              currentAudio = "zone4";
+              audio.pause();
+              if (video != null) video.pause();
+              // kies feest.mp3 uit de folder audio
+              audio.src = "audio/feest.mp3";
+              audio.play();
+            }
+          } else {
+            currentAudio = "none";
+            audio.pause();
+          }
+        });
+
+      });
+    </script>
+    <title>100 Dagen Workshop</title>
+
+</head>
+  <!-- Algemeen lettertype kiezen -->
+<body class="flex flex-col">
+    <!-- Linear background instellen en centreren -->
+    <div id="zone1" class="flex flex-col justify-center items-center w-full h-screen bg-gradient-to-b from-blue-200 to-blue-400 font-[Indie_Flower]">
+      <!-- Lettertype en tekstkleur gekozen -->
+      <h1 class="text-3xl font-extrabold text-sky-800" >Scroll zachtjes naar beneden</h1>
+      <img src="img/navigate-down.png" alt="pijl naar beneden">
+    </div>
+
+    <!-- Linear background instellen en flex row reversed -->
+    <div id="zone2" class="font-[Roboto] bg-gradient-to-r from-cyan-500 to-blue-500 flex flex-row-reverse items-center">
+        <h1 class="grow basis-0 text-white text-3xl font-bold">
+            Ongeveer <span class="text-yellow-100">5 en een half jaar geleden</span>, op maandag 2 september '20, of <span
+                id="secondsSinceBirth" class="text-yellow-100"></span> seconden geleden kwamen <span class="text-yellow-100">Wij</span>
+            de eerste keer naar de grote school...
+        </h1>
+        <div class="grow basis-0">
+            <p class="flex flex-row">
+                <img class="1 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="1 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="1 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="1 w-1/4 opacity-0" src="img/kind.png" alt="">
+            </p>
+            <p class="flex flex-row">
+                <img class="2 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="2 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="2 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="2 w-1/4 opacity-0" src="img/kind.png" alt="">
+            </p>
+            <p class="flex flex-row">
+                <img class="3 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="3 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="3 w-1/4 opacity-0" src="img/kind.png" alt="">
+                <img class="3 w-1/4 opacity-0" src="img/kind.png" alt="">
+            </p>
+        </div>
+    </div>
+
+    <!-- Radial background instellen -->
+    <div id="zone3" class="w-full h-screen bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-yellow-200 via-pink-200 to-purple-400">
+      <!-- Kleurtje en lettertype gekozen -->
+      <h1 class="pt-10 text-white text-6xl font-extrabold text-right font-['Indie-flower']">Nog <span class="special text-pink-500">100</span> dagen</h1>
+      <h1 class="vieren pt-28 text-6xl font-extrabold text-center text-purple-700 font-['Indie_Flower']">En dat moeten<br />we vieren!!!</h1>
+    </div>
+
+    <!-- Achtergrondafbeelding instellen -->
+    <div id="zone4" class="flex justify-center items-start w-full h-screen bg-cover bg-center" style="background-image: url('img/feest.jpg');">
+      <div class="w-2/5 bg-black bg-opacity-70 p-12 text-white mt-24">
+        <!-- Kleur voor het woord feestje -->
+        <h1 class="text-3xl text-center mb-12">Wat dacht je van een <span class="text-yellow-400">feestje</span>?</h1>
+        <h2 class="text-2xl text-center">breng je dansschoenen mee, en je goed humeur! :)</h2>
+      </div>
+    </div>
+
+    <!-- Linear background instellen -->
+    <div id="zone5" class="w-full flex justify-between items-center p-16 text-white bg-gradient-to-r from-pink-500 to-red-500">
+      <h1 class="text-6xl">Wanneer</h1>
+      <h2 class="text-5xl">zaterdag 29 februari<br>21:00</h2>
+    </div>
+
+    <!-- Linear background instellen -->
+    <div id="zone6" class="w-full py-20 px-10 text-white bg-gradient-to-l from-blue-500 to-cyan-500">
+      <h1 class="text-6xl mb-10">Waar</h1>
+      <h2 class="text-3xl mb-6">Arbeidstraat 14, 9300 Aalst</h2>
+      <!-- Google Maps embed -->
+      <div id="maps" class="w-full h-96">
+        <iframe src="https://www.google.com/maps?q=Arbeidstraat+14,+9300+Aalst,+België&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div id="zone7" class="relative w-full">
+        <h1 class="text-3xl absolute top-10 text-red-600 w-full text-center">Hope to see you there!</h1>
+
+        <video id="danceVideo" controls autoplay class="w-full">
+          Jouw browser ondersteunt deze video niet :(
+          <!-- Video laten spelen, gebruik city.mp4 uit de folder video -->
+          <source src="video/city.mp4" type="video/mp4">
+        </video>
+    </div>
+</body>
+</html>
